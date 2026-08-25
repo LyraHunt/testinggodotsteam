@@ -3,11 +3,21 @@
 [ext_resource type="Script" uid="uid://bqxh2k4sh2gpl" path="res://main/player.gd" id="1_ou4ca"]
 [ext_resource type="PackedScene" uid="uid://bpsxk644vopdu" path="res://components/movement/movement_component.tscn" id="2_ab3tm"]
 [ext_resource type="Texture2D" uid="uid://dso81my75hxvu" path="res://icon.svg" id="3_4v151"]
+[ext_resource type="PackedScene" uid="uid://dblyauu1vh45l" path="res://components/proximity_interactor/proximity_interactor_component.tscn" id="4_lat6o"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_4v151"]
 properties/0/path = NodePath(".:position")
 properties/0/spawn = true
 properties/0/replication_mode = 1
+properties/1/path = NodePath(".:modulate")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r5iys"]
+size = Vector2(120, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ojbw0"]
+size = Vector2(100, 100)
 
 [node name="Player" type="CharacterBody2D" unique_id=1943534790]
 script = ExtResource("1_ou4ca")
@@ -18,7 +28,16 @@ target_character_body = NodePath("..")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=760155713]
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("3_4v151")
-offset = Vector2(0, -64)
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=667765571]
 replication_config = SubResource("SceneReplicationConfig_4v151")
+
+[node name="ProximityInteractorComponent" parent="." unique_id=1099185685 node_paths=PackedStringArray("target_character_body") instance=ExtResource("4_lat6o")]
+target_character_body = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ProximityInteractorComponent" unique_id=1398909903]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_r5iys")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=716104519]
+shape = SubResource("RectangleShape2D_ojbw0")

@@ -1,0 +1,12 @@
+extends Node2D
+
+@onready var proximity_interaction_component: ProximityInteractionComponent = $ProximityInteractionComponent
+
+func _on_proximity_interaction_component_selection_update(selected: bool) -> void:
+	if selected:
+		var colliding_areas: Array[Area2D] = proximity_interaction_component.get_overlapping_areas()
+		for area: Area2D in colliding_areas:
+			if area is ProximityInteractorComponent:
+				var proximity_interactor_component: ProximityInteractorComponent = area as ProximityInteractorComponent
+				if proximity_interactor_component.target_character_body is Player:
+					proximity_interactor_component.target_character_body.modulate = modulate
