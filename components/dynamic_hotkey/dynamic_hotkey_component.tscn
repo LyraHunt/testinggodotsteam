@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cooufmusuhqsl"]
+
+[ext_resource type="Script" uid="uid://b0tk312eoll01" path="res://components/dynamic_hotkey/dynamic_hotkey_component.gd" id="1_4atpb"]
+
+[node name="DynamicHotkeyComponent" type="Node2D" unique_id=62764332]
+visible = false
+script = ExtResource("1_4atpb")
+inputName = "interact_key"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=265538363]
+visible = false
+light_mask = 2
+visibility_layer = 2
+z_index = 1
+scale = Vector2(0.75, 0.75)
+
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="visibility_changed" from="Sprite2D" to="." method="_on_sprite_2d_visibility_changed"]

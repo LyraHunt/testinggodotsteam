@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://3bvto5mlhrse"]
+
+[ext_resource type="Script" uid="uid://c35tb6krncx7v" path="res://main/world.gd" id="1_ch0rr"]
+[ext_resource type="PackedScene" uid="uid://c8wjbgggifdd8" path="res://main/multiplayer/multiplayer_control.tscn" id="2_sdvrk"]
+[ext_resource type="Texture2D" uid="uid://dso81my75hxvu" path="res://icon.svg" id="3_sdvrk"]
+
+[node name="World" type="Node2D" unique_id=1039797692]
+script = ExtResource("1_ch0rr")
+
+[node name="MultiplayerControl" parent="." unique_id=1516650891 instance=ExtResource("2_sdvrk")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1356037118]
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer" unique_id=1192079099]
+custom_minimum_size = Vector2(250, 100)
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -50.0
+offset_right = 250.0
+offset_bottom = 50.0
+grow_vertical = 2
+
+[node name="StatusLabel" type="RichTextLabel" parent="CanvasLayer/ScrollContainer" unique_id=997274489]
+custom_minimum_size = Vector2(250, 100)
+layout_mode = 2
+bbcode_enabled = true
+text = "STATUS:"
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=1478973171]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -25.5
+offset_top = -33.0
+offset_right = 25.5
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="HostButton" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1300670749]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+text = "HOST"
+
+[node name="InviteButton" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=2109099946]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+disabled = true
+text = "INVITE
+"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/VBoxContainer" unique_id=742437005]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+
+[node name="JoinButton" type="Button" parent="CanvasLayer/VBoxContainer/HBoxContainer" unique_id=445911095]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+disabled = true
+text = "JOIN"
+
+[node name="IDPrompt" type="LineEdit" parent="CanvasLayer/VBoxContainer/HBoxContainer" unique_id=1749700774]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Lobby ID"
+
+[node name="ClipboardButton" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1556121074]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+disabled = true
+text = "Copy to clipboard"
+
+[node name="Tree" type="Sprite2D" parent="." unique_id=1681837721]
+modulate = Color(0, 1, 0, 1)
+position = Vector2(263, 294)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("3_sdvrk")
+offset = Vector2(0, -64)
+
+[node name="Tree2" type="Sprite2D" parent="." unique_id=640954983]
+modulate = Color(0, 1, 0, 1)
+position = Vector2(-317, 265)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_sdvrk")
+offset = Vector2(0, -64)
+
+[node name="Tree3" type="Sprite2D" parent="." unique_id=445755708]
+modulate = Color(0, 1, 0, 1)
+position = Vector2(668, -80)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_sdvrk")
+offset = Vector2(0, -64)
+
+[node name="Tree4" type="Sprite2D" parent="." unique_id=1069153343]
+modulate = Color(0, 1, 0, 1)
+position = Vector2(656, 755)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_sdvrk")
+offset = Vector2(0, -64)
+
+[connection signal="button_down" from="CanvasLayer/VBoxContainer/HostButton" to="." method="_on_host_button_button_down"]
+[connection signal="button_down" from="CanvasLayer/VBoxContainer/InviteButton" to="." method="_on_invite_button_button_down"]
+[connection signal="button_down" from="CanvasLayer/VBoxContainer/HBoxContainer/JoinButton" to="." method="_on_join_button_button_down"]
+[connection signal="text_changed" from="CanvasLayer/VBoxContainer/HBoxContainer/IDPrompt" to="." method="_on_id_prompt_text_changed"]
+[connection signal="button_down" from="CanvasLayer/VBoxContainer/ClipboardButton" to="." method="_on_clipboard_button_button_down"]

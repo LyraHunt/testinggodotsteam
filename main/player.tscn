@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dqqb81nn7wxnf"]
+
+[ext_resource type="Script" uid="uid://bqxh2k4sh2gpl" path="res://main/player.gd" id="1_ou4ca"]
+[ext_resource type="PackedScene" uid="uid://bpsxk644vopdu" path="res://components/movement/movement_component.tscn" id="2_ab3tm"]
+[ext_resource type="Texture2D" uid="uid://dso81my75hxvu" path="res://icon.svg" id="3_4v151"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_4v151"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
+[node name="Player" type="CharacterBody2D" unique_id=1943534790]
+script = ExtResource("1_ou4ca")
+
+[node name="MovementComponent" parent="." unique_id=1149045610 node_paths=PackedStringArray("target_character_body") instance=ExtResource("2_ab3tm")]
+target_character_body = NodePath("..")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=760155713]
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("3_4v151")
+offset = Vector2(0, -64)
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=667765571]
+replication_config = SubResource("SceneReplicationConfig_4v151")

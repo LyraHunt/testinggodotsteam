@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c8wjbgggifdd8"]
+
+[ext_resource type="Script" uid="uid://bl6ukv50xwrid" path="res://main/multiplayer/multiplayer_control.gd" id="1_conim"]
+[ext_resource type="PackedScene" uid="uid://dqqb81nn7wxnf" path="res://main/player.tscn" id="2_rfx60"]
+
+[node name="MultiplayerControl" type="Node" unique_id=1516650891]
+script = ExtResource("1_conim")
+player_scene = ExtResource("2_rfx60")
+
+[node name="PlayerContainer" type="Node" parent="." unique_id=1908307777]
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1894956499]
+spawn_path = NodePath("../PlayerContainer")
+spawn_limit = 4
