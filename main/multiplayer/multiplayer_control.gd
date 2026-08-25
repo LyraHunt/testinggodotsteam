@@ -6,14 +6,17 @@ class_name MultiplayerControl extends Node
 
 var players: Dictionary[int, Player]
 
-func _ready() -> void:
+#func _ready() -> void:
+func start_multi() -> void:
 	# Only the server should manage spawning. The MultiplayerSpawner node will replicate to other peers.
 	if not multiplayer.is_server():
+		print("load player")
 		# Let the server (peer ID = 1) know that we are ready to play the game.
 		player_is_ready.rpc_id(1)
 		return
 
 	# If we are the server, we can spawn a player for ourselves.
+	print("we are the server!")
 	_spawn_player(1)
 	
 	# Only the server handles removing players.
@@ -28,6 +31,7 @@ func player_is_ready() -> void:
 	_spawn_player(sender_id)
 
 func _spawn_player(id: int) -> void:
+	print("spawning player - ", id)
 	var player: Player = player_scene.instantiate()
 	# The MultiplayerSpawner relies on node names to sync correctly across peers.
 	# We will also use this to set the authority later.

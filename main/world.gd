@@ -45,9 +45,10 @@ func _on_lobby_joined(passed_lobby_id: int, _permissions: int, _locked: bool, re
 			multiplayer.set_multiplayer_peer(peer)
 			
 			log_to_status("Lobby joined, lobby id: ", lobby_id)
+		multiplayer_control.start_multi()
 
 func _on_lobby_created(passed_connect: int, passed_lobby_id: int) -> void:
-	print(passed_connect)
+	print("lobby created, passed connect: ", passed_connect)
 	if passed_connect == 1:
 		lobby_id = passed_lobby_id
 		
@@ -61,6 +62,7 @@ func _on_lobby_created(passed_connect: int, passed_lobby_id: int) -> void:
 		
 		print("Lobby created, lobby id: ", lobby_id)
 		log_to_status("Lobby created, lobby id: ", lobby_id)
+		multiplayer_control.start_multi()
 
 func _on_host_button_button_down() -> void:
 	host_lobby()
@@ -97,7 +99,7 @@ func _process(_delta: float) -> void:
 				player.name_label.global_position = (player.global_position) + Vector2(1152 / 2.0, 648 / 2.0)
 			#player.name_label.global_position = Vector2(960, 540)
 			
-			if player.is_you:
+			if player.is_multiplayer_authority():
 				player.name_label.text = "YOU"
 			else:
 				player.name_label.text = "NOT YOU"
