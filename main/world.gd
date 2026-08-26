@@ -21,6 +21,8 @@ func _ready() -> void:
 	Steam.initRelayNetworkAccess()
 	Steam.lobby_created.connect(_on_lobby_created)
 	Steam.lobby_joined.connect(_on_lobby_joined)
+	
+	multiplayer.connected_to_server.connect(_on_connected_to_server)
 
 func host_lobby() -> void:
 	print("hosting")
@@ -33,6 +35,7 @@ func join_lobby(passed_lobby_id: int) -> void:
 	Steam.joinLobby(passed_lobby_id)
 
 func _on_lobby_joined(passed_lobby_id: int, _permissions: int, _locked: bool, response: int) -> void:
+	print("lobby joined, lobby_id: ", passed_lobby_id)
 	if response == Steam.CHAT_ROOM_ENTER_RESPONSE_SUCCESS:
 		lobby_id = passed_lobby_id
 		var id: int = Steam.getLobbyOwner(passed_lobby_id)
@@ -45,10 +48,10 @@ func _on_lobby_joined(passed_lobby_id: int, _permissions: int, _locked: bool, re
 			multiplayer.set_multiplayer_peer(peer)
 			
 			log_to_status("Lobby joined, lobby id: ", lobby_id)
-		multiplayer_control.start_multi()
+		#multiplayer_control.start_multi()
 
 func _on_lobby_created(passed_connect: int, passed_lobby_id: int) -> void:
-	print("lobby created, passed connect: ", passed_connect)
+	print("try lobby created, connect: ", passed_connect, "lobby_id: ", passed_lobby_id)
 	if passed_connect == 1:
 		lobby_id = passed_lobby_id
 		
@@ -62,7 +65,10 @@ func _on_lobby_created(passed_connect: int, passed_lobby_id: int) -> void:
 		
 		print("Lobby created, lobby id: ", lobby_id)
 		log_to_status("Lobby created, lobby id: ", lobby_id)
-		multiplayer_control.start_multi()
+		#multiplayer_control.start_multi()
+
+func _on_connected_to_server() -> void:
+	multiplayer_control.start_multi()
 
 func _on_host_button_button_down() -> void:
 	host_lobby()
