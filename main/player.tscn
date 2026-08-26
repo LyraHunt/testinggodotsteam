@@ -20,6 +20,7 @@ size = Vector2(120, 120)
 size = Vector2(100, 100)
 
 [node name="Player" type="CharacterBody2D" unique_id=1943534790]
+motion_mode = 1
 script = ExtResource("1_ou4ca")
 
 [node name="MovementComponent" parent="." unique_id=1149045610 node_paths=PackedStringArray("target_character_body") instance=ExtResource("2_ab3tm")]

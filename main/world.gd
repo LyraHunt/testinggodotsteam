@@ -48,7 +48,6 @@ func _on_lobby_joined(passed_lobby_id: int, _permissions: int, _locked: bool, re
 			multiplayer.set_multiplayer_peer(peer)
 			
 			log_to_status("Lobby joined, lobby id: ", lobby_id)
-			multiplayer_control.start_multi()
 
 func _on_lobby_created(passed_connect: int, passed_lobby_id: int) -> void:
 	print("try lobby created, connect: ", passed_connect, "lobby_id: ", passed_lobby_id)
