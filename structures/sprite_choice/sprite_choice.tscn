@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cve1iri3jov7g"]
+
+[ext_resource type="Script" uid="uid://c4uyr1biasft2" path="res://structures/sprite_choice/sprite_choice.gd" id="1_17um6"]
+[ext_resource type="Script" uid="uid://bbiaxdn4v0rfj" path="res://components/proximity_interaction/proximity_interaction_component.gd" id="2_17um6"]
+[ext_resource type="Texture2D" uid="uid://roksuyt8dry7" path="res://structures/sprite_choice/schmol kuu transparent.png" id="2_hdcx7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hdcx7"]
+size = Vector2(64, 64)
+
+[node name="SpriteChoice" type="Node2D" unique_id=1984707358]
+script = ExtResource("1_17um6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1873534731]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_hdcx7")
+
+[node name="ProximityInteractionComponent" type="Area2D" parent="." unique_id=593641940]
+script = ExtResource("2_17um6")
+outline_sprite = false
+metadata/_custom_type_script = "uid://bbiaxdn4v0rfj"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ProximityInteractionComponent" unique_id=673589014]
+shape = SubResource("RectangleShape2D_hdcx7")
+
+[connection signal="selection_update" from="ProximityInteractionComponent" to="." method="_on_proximity_interaction_component_selection_update"]

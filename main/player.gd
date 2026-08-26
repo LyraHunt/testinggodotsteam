@@ -1,6 +1,7 @@
 class_name Player extends CharacterBody2D
 
 @onready var movement_component: MovementComponent = get_node("MovementComponent")
+@onready var sprite: Sprite2D = $Sprite2D
 
 var is_you: bool = false
 var name_label: RichTextLabel

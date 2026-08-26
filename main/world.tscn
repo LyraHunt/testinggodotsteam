@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dso81my75hxvu" path="res://icon.svg" id="3_sdvrk"]
 [ext_resource type="PackedScene" uid="uid://bhtw36oknnbbw" path="res://structures/color_pick/color_choice.tscn" id="4_b3acj"]
 [ext_resource type="Texture2D" uid="uid://6ub4ij1jan6l" path="res://structures/color_pick/white_square.png" id="5_mnuad"]
+[ext_resource type="PackedScene" uid="uid://cve1iri3jov7g" path="res://structures/sprite_choice/sprite_choice.tscn" id="6_40bfn"]
 
 [node name="World" type="Node2D" unique_id=1039797692]
 script = ExtResource("1_ch0rr")
@@ -131,6 +132,10 @@ z_index = -10
 position = Vector2(402.49997, 341.50006)
 scale = Vector2(13.9609375, 9.882812)
 texture = ExtResource("5_mnuad")
+
+[node name="SpriteChoice" parent="." unique_id=1984707358 instance=ExtResource("6_40bfn")]
+position = Vector2(-362, 854)
+scale = Vector2(1.5, 1.5)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1626379836]
 
