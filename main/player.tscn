@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bqxh2k4sh2gpl" path="res://main/player.gd" id="1_ou4ca"]
 [ext_resource type="PackedScene" uid="uid://bpsxk644vopdu" path="res://components/movement/movement_component.tscn" id="2_ab3tm"]
-[ext_resource type="Texture2D" uid="uid://dso81my75hxvu" path="res://icon.svg" id="3_4v151"]
+[ext_resource type="Texture2D" uid="uid://bkyps5d4pmvcr" path="res://mushroom cirtter chibi.png" id="3_lat6o"]
 [ext_resource type="PackedScene" uid="uid://dblyauu1vh45l" path="res://components/proximity_interactor/proximity_interactor_component.tscn" id="4_lat6o"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_4v151"]
@@ -27,8 +27,8 @@ script = ExtResource("1_ou4ca")
 target_character_body = NodePath("..")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=760155713]
-scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_4v151")
+position = Vector2(-1, 3)
+texture = ExtResource("3_lat6o")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=667765571]
 replication_config = SubResource("SceneReplicationConfig_4v151")
