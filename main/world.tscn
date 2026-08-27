@@ -134,8 +134,18 @@ scale = Vector2(13.9609375, 9.882812)
 texture = ExtResource("5_mnuad")
 
 [node name="SpriteChoice" parent="." unique_id=1984707358 instance=ExtResource("6_40bfn")]
+position = Vector2(-362, 553.00006)
+scale = Vector2(1.5, 1.5)
+
+[node name="SpriteChoice2" parent="." unique_id=243550155 instance=ExtResource("6_40bfn")]
+position = Vector2(-362, 704.00006)
+scale = Vector2(1.5, 1.5)
+sprite_id = 1
+
+[node name="SpriteChoice3" parent="." unique_id=1285068077 instance=ExtResource("6_40bfn")]
 position = Vector2(-362, 854)
 scale = Vector2(1.5, 1.5)
+sprite_id = 2
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1626379836]
 
@@ -148,3 +158,6 @@ polygon = PackedVector2Array(-491, -291, -490, 974, 1296, 974, 1297, -292)
 [connection signal="button_down" from="CanvasLayer/VBoxContainer/HBoxContainer/JoinButton" to="." method="_on_join_button_button_down"]
 [connection signal="text_changed" from="CanvasLayer/VBoxContainer/HBoxContainer/IDPrompt" to="." method="_on_id_prompt_text_changed"]
 [connection signal="button_down" from="CanvasLayer/VBoxContainer/ClipboardButton" to="." method="_on_clipboard_button_button_down"]
+
+[editable path="SpriteChoice2"]
+[editable path="SpriteChoice3"]
