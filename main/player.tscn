@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bqxh2k4sh2gpl" path="res://main/player.gd" id="1_ou4ca"]
 [ext_resource type="PackedScene" uid="uid://bpsxk644vopdu" path="res://components/movement/movement_component.tscn" id="2_ab3tm"]
-[ext_resource type="Texture2D" uid="uid://bkyps5d4pmvcr" path="res://mushroom cirtter chibi.png" id="3_lat6o"]
+[ext_resource type="Texture2D" uid="uid://bkyps5d4pmvcr" path="res://structures/sprite_choice/mushroom-critter-chibi.png" id="3_lat6o"]
 [ext_resource type="PackedScene" uid="uid://dblyauu1vh45l" path="res://components/proximity_interactor/proximity_interactor_component.tscn" id="4_lat6o"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_4v151"]

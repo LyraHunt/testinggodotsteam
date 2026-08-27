@@ -36,35 +36,39 @@ func join_lobby(passed_lobby_id: int) -> void:
 
 func _on_lobby_joined(passed_lobby_id: int, _permissions: int, _locked: bool, response: int) -> void:
 	print("try lobby joined, lobby_id: ", passed_lobby_id)
-	if response == Steam.CHAT_ROOM_ENTER_RESPONSE_SUCCESS:
-		lobby_id = passed_lobby_id
-		var id: int = Steam.getLobbyOwner(passed_lobby_id)
-		# only create a client if this player is not the host
-		if id != Steam.getSteamID():
-			peer = SteamMultiplayerPeer.new()
-			var server_steam_id: int = Steam.getLobbyOwner(passed_lobby_id)
-			peer.create_client(server_steam_id, 0)
-			peer.server_relay = true
-			multiplayer.set_multiplayer_peer(peer)
-			
-			log_to_status("Lobby joined, lobby id: ", lobby_id)
+	if response != Steam.CHAT_ROOM_ENTER_RESPONSE_SUCCESS:
+		return
+		
+	lobby_id = passed_lobby_id
+	var id: int = Steam.getLobbyOwner(passed_lobby_id)
+	# only create a client if this player is not the host
+	if id != Steam.getSteamID():
+		peer = SteamMultiplayerPeer.new()
+		var server_steam_id: int = Steam.getLobbyOwner(passed_lobby_id)
+		peer.create_client(server_steam_id, 0)
+		peer.server_relay = true
+		multiplayer.set_multiplayer_peer(peer)
+		
+		log_to_status("Lobby joined, lobby id: ", lobby_id)
 
 func _on_lobby_created(passed_connect: int, passed_lobby_id: int) -> void:
 	print("try lobby created, connect: ", passed_connect, "lobby_id: ", passed_lobby_id)
-	if passed_connect == 1:
-		lobby_id = passed_lobby_id
+	if passed_connect != 1:
+		return
 		
-		peer = SteamMultiplayerPeer.new()
-		peer.create_host(0)
-		peer.server_relay = true
-		
-		multiplayer.set_multiplayer_peer(peer)
-		
-		#invite_button.disabled = false
-		
-		print("Lobby created, lobby id: ", lobby_id)
-		log_to_status("Lobby created, lobby id: ", lobby_id)
-		multiplayer_control.start_multi()
+	lobby_id = passed_lobby_id
+	
+	peer = SteamMultiplayerPeer.new()
+	peer.create_host(0)
+	peer.server_relay = true
+	
+	multiplayer.set_multiplayer_peer(peer)
+	
+	#invite_button.disabled = false
+	
+	print("Lobby created, lobby id: ", lobby_id)
+	log_to_status("Lobby created, lobby id: ", lobby_id)
+	multiplayer_control.start_multi()
 
 func _on_connected_to_server() -> void:
 	multiplayer_control.start_multi()

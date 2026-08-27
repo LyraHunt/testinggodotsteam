@@ -8,21 +8,21 @@ var name_label: RichTextLabel
 
 var camera: Camera2D
 
+var sprite_list: Array[Texture] = [
+	preload("res://structures/sprite_choice/mushroom-critter-chibi.png"),
+	preload("res://structures/sprite_choice/schmol kuu transparent.png"),
+	preload("res://structures/sprite_choice/Bobot forward eepy.PNG")
+]
+
 func _enter_tree() -> void:
 	set_multiplayer_authority(int(name))
 
 func _ready() -> void:
 	pass
-	#if is_multiplayer_authority():
-	#	start_as_you()
-	#else:
-	#	start_as_not_you()
 
-func start_as_you() -> void:
-	is_you = true
-
-func start_as_not_you() -> void:
-	is_you = false
+@rpc("any_peer", "call_local", "reliable")
+func change_sprite(new_sprite: int) -> void:
+	sprite.texture = sprite_list[new_sprite]
 
 func _physics_process(_delta: float) -> void:
 	if not is_multiplayer_authority():

@@ -11,5 +11,6 @@ func _on_proximity_interaction_component_selection_update(selected: bool) -> voi
 				var proximity_interactor_component: ProximityInteractorComponent = area as ProximityInteractorComponent
 				if proximity_interactor_component.target_character_body is Player:
 					var player: Player = (proximity_interactor_component.target_character_body as Player)
-					player.sprite.texture = sprite.texture
-					player.sprite.scale = sprite.scale
+					#player.sprite.texture = sprite.texture
+					player.change_sprite.rpc(1)
+					#player.sprite.scale = sprite.scale
